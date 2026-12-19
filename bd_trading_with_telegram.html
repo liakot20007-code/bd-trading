@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BD Trading | Practice</title>
+<style>
+:root{--bg:#080b12;--panel:#111827;--panel2:#1b2638;--line:#2a3549;--gold:#e7bd62;--muted:#9eabc0;--green:#20c77a;--red:#ff5d68}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f6f7fb;font-family:Arial,sans-serif;padding-bottom:78px}
+header{height:60px;padding:0 17px;display:flex;align-items:center;justify-content:space-between;background:#0a0f19;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{font-size:19px;font-weight:900;letter-spacing:1px;color:var(--gold)}.tag{font-size:10px;background:#3b3020;color:var(--gold);padding:6px 9px;border-radius:20px}
+main{max-width:620px;margin:auto;padding:15px}.page{display:none}.page.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px;margin-bottom:13px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.muted{color:var(--muted);font-size:12px}.balance{font-size:29px;font-weight:800;margin:8px 0;color:#fff}.gold{color:var(--gold)}h2{font-size:19px;margin:5px 0 14px}h3{font-size:15px;margin:0 0 12px}
+.pill{font-size:10px;padding:5px 9px;border-radius:20px;background:#2b3548;color:var(--gold)}
+.price{font-size:28px;font-weight:800;margin:8px 0}.positive{color:var(--green)}.negative{color:var(--red)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:var(--panel2);border-radius:11px;padding:12px}.stat strong{display:block;font-size:18px;margin-top:7px}
+button,input,select{font:inherit}button{border:0;border-radius:10px;padding:12px;font-weight:700;cursor:pointer}
+.primary{background:var(--gold);color:#17130a}.secondary{background:var(--panel2);border:1px solid var(--line);color:white}.up{background:#087f50;color:#fff;flex:1}.down{background:#b93645;color:#fff;flex:1}
+.full{width:100%}.actions{display:flex;gap:10px}.nav{position:fixed;bottom:0;left:0;right:0;background:#111827;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:9}
+.nav button{background:transparent;color:var(--muted);font-size:11px;padding:7px 2px}.nav button.active{color:var(--gold);background:#202b3d}.ico{display:block;font-size:20px;margin-bottom:4px}
+label{font-size:12px;color:var(--muted)}input,select{width:100%;padding:12px;margin:7px 0 13px;background:#0b1220;border:1px solid var(--line);border-radius:9px;color:white}
+.history{display:flex;justify-content:space-between;gap:8px;padding:11px 0;border-bottom:1px solid var(--line);font-size:12px}
+.notice{background:#20202a;border:1px solid #4a3c25;border-radius:10px;padding:10px;color:#d9c69e;font-size:11px;line-height:1.5;margin-top:10px}
+.candle-wrap{height:210px;background:#0b1220;border-radius:11px;margin:12px 0;padding:8px}.candle-wrap canvas{width:100%;height:100%}
+.timer{font-size:20px;color:var(--gold);font-weight:bold;text-align:center;margin:10px}.task{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:12px}
+.method{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:13px;margin:9px 0}.method b{color:var(--gold)}
+</style></head>
+<body>
+<header><div class="brand">BD TRADING</div><div class="tag">PRACTICE PLATFORM</div></header>
+<main>
+<section id="home" class="page active">
+ <h2>Overview Dashboard</h2>
+ <div class="card"><div class="muted">ACCOUNT BALANCE</div><div class="balance" id="homeBal">৳0.00</div><div class="muted">Practice balance · Admin allocation demo</div></div>
+ <div class="grid">
+  <div class="stat"><span class="muted">GOLD PRICE</span><strong id="homePrice" class="gold">4,320.50</strong></div>
+  <div class="stat"><span class="muted">TODAY'S TRADES</span><strong id="tradeCount">0</strong></div>
+ </div>
+ <div class="card" style="margin-top:13px"><div class="row"><h3>Gold Market</h3><span class="pill">XAU/USD · 1M</span></div><div class="price" id="homeGold">4,320.50</div><div class="muted">Simulated market price</div><button class="primary full" style="margin-top:12px" onclick="show('market')">Open Gold Market</button></div>
+ <div class="card"><h3>Trading History</h3><div id="homeTrades" class="muted">এখনো কোনো Practice Trade নেই।</div></div>
+ <div class="card"><h3>Small Tasks</h3>
+  <div class="task"><span>প্রতিদিনের মার্কেট পরিচিতি পড়ুন</span><span class="pill">Learning</span></div>
+  <div class="task"><span>Gold candle কীভাবে কাজ করে শিখুন</span><span class="pill">Learning</span></div>
+  <div class="task"><span>Practice chart পর্যবেক্ষণ করুন</span><span class="pill">Learning</span></div>
+  <div class="notice">এগুলো শেখার কাজ; কোনো আয়, কমিশন বা নগদ পুরস্কার দেওয়া হয় না।</div>
+ </div>
+ <div class="card"><h3>Contact & Support</h3>
+  <div class="row"><div><div class="muted">TELEGRAM ADMIN</div><b class="gold">@Liakot_ahmed</b></div>
+   <a href="https://t.me/Liakot_ahmed" target="_blank" rel="noopener" style="text-decoration:none"><button class="primary">Message Admin</button></a>
+  </div>
+  <p class="muted" style="margin:12px 0 0">সাহায্য বা ওয়েবসাইট-সংক্রান্ত প্রশ্নের জন্য Telegram-এ যোগাযোগ করো।</p>
+ </div>
+</section>
+<section id="market" class="page">
+ <div class="row"><h2>Gold Market</h2><span class="pill">XAU/USD</span></div>
+ <div class="card"><div class="row"><span class="muted">GOLD / US DOLLAR</span><span class="pill">1 MIN CANDLE</span></div><div class="price gold" id="marketPrice">4,320.50</div><div class="muted" id="candleStatus">পরবর্তী ক্যান্ডেল তৈরি হচ্ছে</div>
+  <div class="candle-wrap"><canvas id="chart" width="560" height="220"></canvas></div>
+  <div class="row"><span class="muted">Current candle closes in</span><b id="candleTimer" class="gold">60s</b></div>
+  <div class="notice">এটি সম্পূর্ণ simulated Gold price ও candle chart। লাইভ XAU/USD feed নয় এবং বাস্তব ট্রেডিংয়ের জন্য ব্যবহার করা যাবে না।</div>
+ </div>
+ <div class="card"><h3>Practice Binary Trade</h3><label>Trade Amount (Practice BDT)</label><input id="tradeAmount" type="number" min="1" placeholder="Amount">
+ <label>Duration</label><select id="tradeDuration"><option value="60">1 Minute</option><option value="120">2 Minutes</option><option value="300">5 Minutes</option></select>
+ <div class="actions"><button class="up" onclick="place('UP')">▲ UP</button><button class="down" onclick="place('DOWN')">▼ DOWN</button></div><div class="timer" id="tradeTimer"></div><div class="muted" id="tradeMsg" style="text-align:center">Admin allocation ছাড়া Practice trade করা যাবে না।</div></div>
+ <div class="card"><h3>Trading History</h3><div id="marketTrades" class="muted">কোনো Trade নেই।</div></div>
+</section>
+<section id="wallet" class="page">
+ <h2>My Wallet</h2><div class="card"><div class="muted">ACCOUNT BALANCE</div><div class="balance" id="walletBal">৳0.00</div></div>
+ <div class="card"><h3>Deposit</h3>
+  <div class="method"><b>bKash</b><p class="muted">Deposit method preview</p><button class="secondary full" onclick="demoNotice()">Deposit option unavailable in practice mode</button></div>
+  <div class="method"><b>Nagad</b><p class="muted">Deposit method preview</p><button class="secondary full" onclick="demoNotice()">Deposit option unavailable in practice mode</button></div>
+ </div>
+ <div class="card"><h3>Withdraw</h3>
+  <div class="method"><b>bKash Withdrawal</b><p class="muted">Practice interface only</p><button class="secondary full" onclick="demoNotice()">Withdrawal unavailable in practice mode</button></div>
+  <div class="method"><b>Nagad Withdrawal</b><p class="muted">Practice interface only</p><button class="secondary full" onclick="demoNotice()">Withdrawal unavailable in practice mode</button></div>
+ </div>
+ <div class="notice">এই সংস্করণে কোনো bKash/Nagad নম্বর, পেমেন্ট সংগ্রহ, বাস্তব Deposit বা Withdrawal সংযুক্ত নেই। অনুমোদন ও বৈধ ব্যবসায়িক কাঠামো ছাড়া গ্রাহকের টাকা নেওয়ার ব্যবস্থা চালু করা যাবে না।</div>
+</section>
+<section id="account" class="page">
+ <h2>My Account</h2>
+ <div class="card"><div class="row"><h3>Profile</h3><span class="pill">Practice User</span></div><label>Full Name</label><input id="fullName" placeholder="তোমার নাম"><label>Email Address</label><input id="email" type="email" placeholder="name@example.com"><label>Phone Number</label><input id="phone" type="tel" placeholder="01XXXXXXXXX"><button class="primary full" onclick="saveProfile()">Save Personal Details</button></div>
+ <div class="card"><h3>Personal Details</h3><div class="history"><span class="muted">Account Type</span><b>Practice</b></div><div class="history"><span class="muted">Market Access</span><b>XAU/USD only</b></div><div class="history"><span class="muted">Verification</span><b>Not included</b></div></div>
+ <div class="card"><h3>Account Settings</h3><p class="muted">এটি একটি Frontend Practice Preview। নিরাপদ Login ও ব্যক্তিগত তথ্য সংরক্ষণের জন্য পরবর্তী সংস্করণে Database ও Authentication প্রয়োজন।</p></div>
+</section>
+</main>
+<nav class="nav">
+<button class="active" data-id="home" onclick="show('home')"><span class="ico">⌂</span>Home</button>
+<button data-id="market" onclick="show('market')"><span class="ico">▥</span>Market</button>
+<button data-id="wallet" onclick="show('wallet')"><span class="ico">▣</span>Wallet</button>
+<button data-id="account" onclick="show('account')"><span class="ico">♙</span>Account</button>
+</nav>
+<script>
+let balance=0,price=4320.50,minute=0,seconds=60,open=price,high=price,low=price,close=price,series=[],history=[],activeTrade=null,tradeTick=null;
+function money(v){return '৳'+Number(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function show(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.id===id));if(id==='market')draw();render()}
+function render(){['homeBal','walletBal'].forEach(id=>document.getElementById(id).textContent=money(balance));document.getElementById('homePrice').textContent=price.toFixed(2);document.getElementById('homeGold').textContent=price.toFixed(2);document.getElementById('marketPrice').textContent=price.toFixed(2);document.getElementById('tradeCount').textContent=history.length;let h=history.length?history.slice(0,8).map(t=>`<div class="history"><span>${t.side} · ${money(t.amount)}</span><b class="${t.pnl>=0?'positive':'negative'}">${t.result} ${t.pnl>=0?'+':''}${money(t.pnl)}</b></div>`).join(''):'এখনো কোনো Practice Trade নেই।';document.getElementById('homeTrades').innerHTML=h;document.getElementById('marketTrades').innerHTML=h}
+function demoNotice(){alert('এই Practice ওয়েবসাইটে বাস্তব পেমেন্ট চালু নেই।')}
+function saveProfile(){alert('Profile preview updated for this session. নিরাপদ সংরক্ষণের জন্য পরবর্তী সংস্করণে backend লাগবে।')}
+function place(side){if(activeTrade){alert('একটি Practice trade চলছে।');return}let amount=Number(document.getElementById('tradeAmount').value),duration=Number(document.getElementById('tradeDuration').value);if(!amount||amount<=0||amount>balance){alert('Admin allocation না পাওয়া পর্যন্ত Balance ৳0।');return}balance-=amount;activeTrade={side,amount,start:price,left:duration};render();document.getElementById('tradeMsg').textContent=side+' Practice trade চলছে।'}
+function draw(){let c=document.getElementById('chart'),ctx=c.getContext('2d'),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);ctx.strokeStyle='#273449';for(let i=1;i<5;i++){ctx.beginPath();ctx.moveTo(0,h*i/5);ctx.lineTo(w,h*i/5);ctx.stroke()}let data=series.slice(-24);if(data.length<2)data=[{o:price-.8,h:price+.5,l:price-1,c:price}];let min=Math.min(...data.map(d=>d.l))-.5,max=Math.max(...data.map(d=>d.h))+.5,step=w/data.length;data.forEach((d,i)=>{let x=i*step+step/2,y=v=>h-(v-min)/(max-min)*h;let up=d.c>=d.o;ctx.strokeStyle=up?'#20c77a':'#ff5d68';ctx.fillStyle=ctx.strokeStyle;ctx.beginPath();ctx.moveTo(x,y(d.h));ctx.lineTo(x,y(d.l));ctx.stroke();let top=y(Math.max(d.o,d.c)),bottom=y(Math.min(d.o,d.c));ctx.fillRect(x-step*.23,top,step*.46,Math.max(2,bottom-top))})}
+function closeCandle(){close=price;series.push({o:open,h:high,l:low,c:close});if(series.length>60)series.shift();open=price;high=price;low=price;document.getElementById('candleStatus').textContent=close>=series[series.length-1].o?'শেষ ক্যান্ডেল UP':'শেষ ক্যান্ডেল DOWN';draw()}
+setInterval(()=>{let change=(Math.random()-.49)*1.15;price=Math.max(4000,Math.min(4600,price+change));high=Math.max(high,price);low=Math.min(low,price);seconds--;document.getElementById('candleTimer').textContent=seconds+'s';document.getElementById('marketPrice').textContent=price.toFixed(2);document.getElementById('homePrice').textContent=price.toFixed(2);document.getElementById('homeGold').textContent=price.toFixed(2);if(document.getElementById('market').classList.contains('active'))draw();if(seconds<=0){closeCandle();seconds=60}if(activeTrade){activeTrade.left--;document.getElementById('tradeTimer').textContent='Trade ends in '+activeTrade.left+'s';if(activeTrade.left<=0){let win=activeTrade.side==='UP'?price>activeTrade.start:price<activeTrade.start;let pnl=win?activeTrade.amount*.8:-activeTrade.amount;if(win)balance+=activeTrade.amount+pnl;history.unshift({side:activeTrade.side,amount:activeTrade.amount,result:win?'WIN':'LOSS',pnl});activeTrade=null;document.getElementById('tradeTimer').textContent='';document.getElementById('tradeMsg').textContent='Practice result recorded. '+(win?'WIN':'LOSS');render()}}},1000);
+render();draw();
+</script></body></html>
